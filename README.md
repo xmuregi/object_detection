@@ -27,6 +27,7 @@ V1 includes:
 
 * [Project scope](docs/scope.md)
 * [System architecture](docs/architecture.md)
+* [Runtime notes](docs/runtime-notes.md)
 
 ## Run Locally
 
@@ -42,7 +43,41 @@ Run the webcam face detector:
 venv/bin/python src/main.py
 ```
 
-Press `q` to close the camera window.
+Press `q` or close the camera window to stop the app. The app releases the
+camera and destroys OpenCV windows during shutdown, including when interrupted
+with `Ctrl+C`.
+
+If OpenCV cannot open camera index `0`, check which video devices are visible:
+
+```bash
+ls /dev/video*
+```
+
+Then set `CAMERA_INDEX` in `.env` to the matching index. For example, `/dev/video2`
+usually means:
+
+```bash
+CAMERA_INDEX=2
+```
+
+If the camera opens but OpenCV crashes with a Qt platform plugin error on Wayland,
+run without opening an OpenCV window:
+
+```bash
+DISPLAY_MODE=none venv/bin/python src/main.py
+```
+
+You can also put this in `.env`:
+
+```bash
+DISPLAY_MODE=none
+```
+
+To try the GUI window on a Wayland desktop through XWayland:
+
+```bash
+QT_QPA_PLATFORM=xcb venv/bin/python src/main.py
+```
 
 ## Planned Structure
 
