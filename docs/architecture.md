@@ -76,8 +76,24 @@ Responsibilities:
 * read frames
 * release the camera when the application exits
 * report camera failures clearly
+* support a configurable camera index through local settings
 
 For v1, the camera module only needs to support one local webcam.
+
+The local webcam implementation still runs through `src/main.py` for now. Camera
+opening details live in `src/camera/webcam.py`, and frame processing is isolated
+in `process_frame(...)` so future frontend or websocket flows can pass frames
+into that processor without depending on webcam capture.
+
+The current webcam demo includes shutdown guardrails. The camera is released
+during normal exit, camera read failure, window close, and `Ctrl+C`.
+
+### Display Mode
+
+The local preview window is optional. `DISPLAY_MODE=window` opens the OpenCV
+`Face Detection` window, while `DISPLAY_MODE=none` processes frames without a
+window. This exists because OpenCV's Qt window backend can fail on some
+Wayland desktop sessions even when webcam capture works.
 
 ### 3. Detection Module
 
